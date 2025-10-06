@@ -25,12 +25,17 @@ public class RegisterActivity extends AppCompatActivity {
     private EditText message;
     private Button registerButton;
 
-//    JwtUtils tokenManager = new JwtUtils(this);
-
     @Override
     public void onCreate(Bundle savedBundle){
         super.onCreate(savedBundle);
         setContentView(R.layout.activity_register);
+
+        Button goToLogin = findViewById(R.id.go_to_login);
+        goToLogin.setOnClickListener(v -> {
+            Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
+            startActivity(intent);
+        });
+
 
         firstNameText = findViewById(R.id.firstName);
         lastNameText = findViewById(R.id.lastName);
@@ -39,6 +44,7 @@ public class RegisterActivity extends AppCompatActivity {
         confirmPasswordText = findViewById(R.id.confirmPassword);
 
 
+        registerButton = findViewById(R.id.registerSubmitButton);
         registerButton.setOnClickListener(v -> {
             String firstName = firstNameText.getText().toString();
             String lastName = lastNameText.getText().toString();

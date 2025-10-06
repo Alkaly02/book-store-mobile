@@ -30,13 +30,20 @@ public class LoginActivity extends AppCompatActivity {
 
         jwtUtils = new JwtUtils(this);
 
-        // TODO: verifier aussi si le token n'est pas expire
-//        if(jwtUtils.isLoggedIn()){
-//            // Si le token existe, aller vers le main activity
-//            Intent mainIntent = new Intent(this, MainActivity.class);
-//            RetrofitClient.setToken(jwtUtils.getToken());
-//            startActivity(mainIntent);
-//        }
+        if(jwtUtils.isLoggedIn()){
+            // Si le token existe, aller vers le main activity
+            Intent mainIntent = new Intent(this, MainActivity.class);
+            RetrofitClient.setToken(jwtUtils.getToken());
+            startActivity(mainIntent);
+            finish();
+            return;
+        }
+
+        Button goToSignUp = findViewById(R.id.go_to_signup);
+        goToSignUp.setOnClickListener(v -> {
+            Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
+            startActivity(intent);
+        });
 
         emailText = findViewById(R.id.emailLogin);
         passwordText = findViewById(R.id.passwordLogin);
@@ -45,10 +52,6 @@ public class LoginActivity extends AppCompatActivity {
         loginButon.setOnClickListener(v -> {
             String email = emailText.getText().toString();
             String password = passwordText.getText().toString();
-
-            // TODO: validate here
-            Log.d("login", "email :" + email);
-            Log.d("login", "password: " + password);
 
             doLogin(email, password);
         });
